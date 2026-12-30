@@ -361,11 +361,11 @@ function broadcastRoomState(room) {
   });
 }
 
-function refillDeck(G) {
+function refillDeck(G, roomCode) {
   if (G.deck.length > 0 || G.discard.length <= 1) return;
   const top = G.discard.pop();
   G.deck = shuffle(G.discard);
-  io.to(room.code).emit('game:deckShuffled');
+  if (roomCode) io.to(roomCode).emit('game:deckShuffled');
   G.discard = [top];
 }
 
@@ -374,7 +374,7 @@ function drawForPlayer(room, playerIdx, count) {
   const p = room.players[playerIdx];
   const drawn = [];
   for (let i = 0; i < count; i++) {
-    refillDeck(G);
+    refillDeck(G, room.code);
     if (G.deck.length === 0) break;
     const c = G.deck.pop();
     p.hand.push(c);
