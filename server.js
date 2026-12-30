@@ -365,6 +365,7 @@ function refillDeck(G) {
   if (G.deck.length > 0 || G.discard.length <= 1) return;
   const top = G.discard.pop();
   G.deck = shuffle(G.discard);
+  io.to(room.code).emit('game:deckShuffled');
   G.discard = [top];
 }
 
@@ -515,7 +516,16 @@ function executeCardPlay(room, playerIdx, card, { chosenColor, targetIdx, liarBl
   G.discard.push(card);
   G.hasDrawnThisTurn = false;
 
-  io.to(room.code).emit('game:cardPlayed', { playerIdx, card, side: G.flipSide });
+  io.to(room.code).emit('game:cardPlayed', {
+    playerIdx,
+    card,
+    side: G.flipSide,
+    chosenColor: face.color === 'wild' ? (chosenColor || G.activeColor) : face.color,
+    nextIdx: nextActiveIdx(room, playerIdx, 1),
+    nextIdx2: nextActiveIdx(room, playerIdx, 2),
+    direction: G.direction,
+    pendingDraw: G.pendingDraw
+  });
 
   let anoPenalty = '';
   if (p.hand.length === 1 && !p.isBot && !p.calledAno) {

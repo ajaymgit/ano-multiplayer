@@ -913,6 +913,179 @@
     body.skin-crimson .card-back-logo { color: #f7f5f0 !important; }
     body.skin-crimson .opp-mini-card { background: #8f1800 !important; }
     body.skin-crimson .opp-mini-card::after { background: #141416 !important; }
+  
+    /* ==================== 15+ CARD ADAPTIVE HAND LAYOUT ==================== */
+    #my-hand[data-density="cozy"],
+    #player-hand[data-density="cozy"] {
+      justify-content: center;
+      gap: 0 !important;
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+    }
+    #my-hand[data-density="cozy"] .anno-card,
+    #player-hand[data-density="cozy"] .anno-card {
+      width: 68px;
+      height: 100px;
+    }
+    #my-hand[data-density="cozy"] .anno-card:not(:first-child),
+    #player-hand[data-density="cozy"] .anno-card:not(:first-child) {
+      margin-left: -22px;
+    }
+
+    #my-hand[data-density="compact"],
+    #player-hand[data-density="compact"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      align-content: flex-start !important;
+      overflow-x: visible !important;
+      overflow-y: auto !important;
+      max-height: 220px !important;
+      min-height: 148px !important;
+      gap: 0 !important;
+      padding: 36px 22px 16px 34px !important;
+      margin-top: -10px !important;
+    }
+    #my-hand[data-density="compact"] .anno-card,
+    #player-hand[data-density="compact"] .anno-card {
+      width: 62px;
+      height: 90px;
+      margin-left: -18px;
+      margin-top: -22px;
+      font-size: 0.85em;
+    }
+    #my-hand[data-density="compact"] .anno-card .card-center-val,
+    #player-hand[data-density="compact"] .anno-card .card-center-val {
+      font-size: 1.35rem;
+    }
+
+    #my-hand[data-density="mega"],
+    #player-hand[data-density="mega"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: flex-end !important;
+      align-content: flex-start !important;
+      overflow-x: visible !important;
+      overflow-y: auto !important;
+      max-height: 236px !important;
+      min-height: 152px !important;
+      gap: 0 !important;
+      padding: 34px 20px 14px 32px !important;
+      margin-top: -10px !important;
+    }
+    #my-hand[data-density="mega"] .anno-card,
+    #player-hand[data-density="mega"] .anno-card {
+      width: 56px;
+      height: 82px;
+      margin-left: -20px;
+      margin-top: -24px;
+      font-size: 0.78em;
+    }
+    #my-hand[data-density="mega"] .anno-card .card-center-val,
+    #player-hand[data-density="mega"] .anno-card .card-center-val {
+      font-size: 1.2rem;
+    }
+
+    #my-hand[data-density="compact"] .anno-card:hover,
+    #player-hand[data-density="compact"] .anno-card:hover,
+    #my-hand[data-density="mega"] .anno-card:hover,
+    #player-hand[data-density="mega"] .anno-card:hover {
+      transform: translateY(-20px) scale(1.24) rotate(0deg) !important;
+      z-index: 80 !important;
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.78), 0 0 0 2px rgba(255, 255, 255, 0.65) !important;
+    }
+
+    /* ==================== KINETIC SPECIAL-CARD VFX ==================== */
+    .action-callout-fx {
+      position: fixed;
+      z-index: 120;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    }
+    .action-callout-pill {
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 32px var(--fx-glow, rgba(215, 38, 0, 0.55));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+    .action-callout-sub {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .fx-shockwave-ring {
+      position: fixed;
+      z-index: 105;
+      pointer-events: none;
+      border-radius: 999px;
+      border: 3px solid var(--fx-ring, #ff5522);
+      box-shadow: 0 0 24px var(--fx-ring, #ff5522), inset 0 0 18px var(--fx-ring, #ff5522);
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    }
+    .fx-inferno-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 104;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 38%, rgba(215, 38, 0, 0.42) 82%, rgba(255, 90, 20, 0.65) 100%);
+      will-change: opacity;
+    }
+    .reverse-orbit-svg {
+      position: fixed;
+      z-index: 108;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 12px rgba(215, 38, 0, 0.7));
+    }
+    .skip-stamp-pill {
+      position: fixed;
+      z-index: 115;
+      pointer-events: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #d72600;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 22px rgba(215, 38, 0, 0.55);
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+    @keyframes cameraQuakeHeavy {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-7px, 4px, 0) rotate(-0.4deg); }
+      30% { transform: translate3d(7px, -5px, 0) rotate(0.4deg); }
+      45% { transform: translate3d(-5px, -3px, 0); }
+      60% { transform: translate3d(5px, 4px, 0); }
+      75% { transform: translate3d(-3px, 2px, 0); }
+    }
+    .camera-quake-heavy {
+      animation: cameraQuakeHeavy 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1541,6 +1714,7 @@
 
     // Render my hand
     const handEl = document.getElementById('my-hand');
+    applyHandDensity(handEl, state.myHand.length, document.getElementById('me-count'));
     handEl.innerHTML = state.myHand.map(c => cardHTML(c, { clickable: true, side: G.flipSide })).join('');
     attachTilt(handEl);
     document.documentElement.style.setProperty('--active-accent', COLOR_HEX[G.activeColor] || '#d72600');
@@ -1602,14 +1776,23 @@
   /* =====================================================================
      SOCKET LISTENERS
      ===================================================================== */
+  let prevMpPhase = null;
   socket.on('room:state', (payload) => {
+    const justStarted = payload.phase === 'playing' && prevMpPhase !== 'playing';
+    prevMpPhase = payload.phase;
     state = payload;
     renderAll();
+    if (justStarted) requestAnimationFrame(() => triggerShuffleFX());
   });
 
-  socket.on('game:cardPlayed', ({ playerIdx, card, side }) => {
+  socket.on('game:cardPlayed', (evt) => {
     beep(520, 0.08);
-    if (state) flyCardFrom(playerIdx, card, side);
+    if (state) flyCardFrom(evt.playerIdx, evt.card, evt.side);
+    triggerCardActionFX(evt);
+  });
+
+  socket.on('game:deckShuffled', () => {
+    triggerShuffleFX();
   });
 
   socket.on('game:coach', ({ cardUid, title, reason, toggleKey, toggleLabel }) => {
@@ -1921,55 +2104,209 @@
     return { setLevel, spawnSmokePuff };
   })();
 
-  function triggerDrawBoltToFire(amount = 2, isHeavy = false) {
-    const disc = document.getElementById('discard-slot');
-    const deck = document.getElementById('btn-draw');
-    if (!disc || !deck) return;
-    const fr = disc.getBoundingClientRect(), tr = deck.getBoundingClientRect();
-    const bolts = isHeavy ? 4 : 2;
-    for (let i = 0; i < bolts; i++) {
-      const orb = document.createElement('div');
-      orb.className = 'fire-bolt-orb';
-      orb.style.left = `${fr.left + fr.width / 2}px`;
-      orb.style.top = `${fr.top + fr.height / 2}px`;
-      document.body.appendChild(orb);
-      const dx = (tr.left + tr.width / 2) - (fr.left + fr.width / 2);
-      const dy = (tr.top + tr.height / 2) - (fr.top + fr.height / 2);
-      const arcY = (i % 2 === 0 ? -55 : -30) - i * 10;
-      orb.animate([
-        { transform: 'translate(-50%,-50%) scale(0.7)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${dx * 0.5}px), calc(-50% + ${dy * 0.5 + arcY}px)) scale(${isHeavy ? 1.45 : 1.15})`, opacity: 1, offset: 0.5 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3)`, opacity: 0 }
-      ], { duration: 360 + i * 55, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => orb.remove();
-    }
-    if (isHeavy) {
-      const gv = document.getElementById('view-game');
-      if (gv) { gv.classList.remove('camera-shake'); void gv.offsetWidth; gv.classList.add('camera-shake'); }
-      if (typeof playNoiseBurst === 'function') {
-        playNoiseBurst({ duration: 0.24, freqStart: 520, freqEnd: 2400, q: 1.2, gainVal: 0.16 });
-      }
+  function applyHandDensity(handEl, count, countBadgeEl) {
+    if (!handEl) return;
+    let density = 'normal';
+    if (count >= 23) density = 'mega';
+    else if (count >= 15) density = 'compact';
+    else if (count >= 10) density = 'cozy';
+    handEl.dataset.density = density;
+    if (countBadgeEl && count >= 15) {
+      countBadgeEl.textContent = `${count} cards · Compact`;
     }
   }
 
-  function triggerSkipSlashFX(victimIdx) {
-    const viewingIdx = (typeof playType !== 'undefined' && playType === 'local') ? G.currentPlayer : 0;
-    const seat = victimIdx === viewingIdx
-      ? document.getElementById('me-name')
-      : document.querySelector(`[data-opp-id="${victimIdx}"]`);
-    if (!seat) return;
-    const r = seat.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const slash = document.createElement('div');
-    slash.className = 'skip-slash-fx';
-    slash.style.left = `${cx - 60}px`;
-    slash.style.top = `${cy}px`;
-    document.body.appendChild(slash);
-    slash.animate([
-      { transform: 'rotate(-28deg) scaleX(0.1)', opacity: 0 },
-      { transform: 'rotate(-28deg) scaleX(1.25)', opacity: 1, offset: 0.35 },
-      { transform: 'rotate(-28deg) scaleX(1.5)', opacity: 0 }
-    ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => slash.remove();
-    seat.classList.remove('seat-skipped'); void seat.offsetWidth; seat.classList.add('seat-skipped');
+  function triggerActionCallout(text, accentHex = '#d72600', subtext = '', mega = false) {
+    const anchor = document.getElementById('center-mat') || document.getElementById('discard-slot');
+    const r = anchor ? anchor.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.42, width: 0, height: 0 };
+    const cx = r.left + r.width / 2;
+    const cy = Math.max(96, r.top + r.height * 0.18);
+    const wrap = document.createElement('div');
+    wrap.className = 'action-callout-fx';
+    wrap.style.left = `${cx}px`;
+    wrap.style.top = `${cy}px`;
+    wrap.style.setProperty('--fx-glow', accentHex + 'aa');
+    wrap.innerHTML = `
+      <div class="action-callout-pill" style="background:linear-gradient(135deg, ${accentHex}, #141414); font-size:${mega ? '26px' : '18px'}; padding:${mega ? '10px 28px' : '7px 20px'};">${text}</div>
+      ${subtext ? `<div class="action-callout-sub">${subtext}</div>` : ''}
+    `;
+    document.body.appendChild(wrap);
+    wrap.animate([
+      { transform: 'translate(-50%, -20%) scale(0.45)', opacity: 0 },
+      { transform: 'translate(-50%, -55%) scale(1.12)', opacity: 1, offset: 0.22 },
+      { transform: 'translate(-50%, -55%) scale(1)', opacity: 1, offset: 0.72 },
+      { transform: 'translate(-50%, -88%) scale(0.92)', opacity: 0 }
+    ], { duration: mega ? 1150 : 880, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => wrap.remove();
+  }
+
+  function spawnShockwaveRing(cx, cy, colorHex = '#ff4d1a', maxScale = 2.8, delay = 0) {
+    const ring = document.createElement('div');
+    ring.className = 'fx-shockwave-ring';
+    ring.style.left = `${cx}px`;
+    ring.style.top = `${cy}px`;
+    ring.style.width = '110px';
+    ring.style.height = '110px';
+    ring.style.setProperty('--fx-ring', colorHex);
+    document.body.appendChild(ring);
+    ring.animate([
+      { transform: 'translate(-50%,-50%) scale(0.3)', opacity: 0.95 },
+      { transform: `translate(-50%,-50%) scale(${maxScale})`, opacity: 0 }
+    ], { duration: 620, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }).onfinish = () => ring.remove();
+  }
+
+  function triggerDrawBoltToFire(amount = 2, isHeavy = false) {
+    const disc = document.getElementById('discard-slot');
+    const deck = document.getElementById('btn-draw') || document.getElementById('draw-pile-btn');
+    if (!disc || !deck) return;
+    const fr = disc.getBoundingClientRect(), tr = deck.getBoundingClientRect();
+    const fx = fr.left + fr.width / 2, fy = fr.top + fr.height / 2;
+    const tx = tr.left + tr.width / 2, ty = tr.top + tr.height / 2;
+
+    const tier = amount >= 10 ? 4 : amount >= 6 ? 3 : (amount >= 4 || isHeavy) ? 2 : 1;
+    const bolts = tier === 4 ? 10 : tier === 3 ? 7 : tier === 2 ? 5 : 3;
+    const boltColors = tier === 4 ? ['#ffffff', '#fff0a0', '#ff3b00'] : tier === 3 ? ['#ffe066', '#ff4d1a', '#d72600'] : tier === 2 ? ['#ffb347', '#ff3b00'] : ['#ff7a29', '#d72600'];
+
+    for (let i = 0; i < bolts; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'fire-bolt-orb';
+      const col = boltColors[i % boltColors.length];
+      orb.style.background = `radial-gradient(circle, #fff 15%, ${col} 65%, transparent 100%)`;
+      orb.style.boxShadow = `0 0 ${tier >= 3 ? 26 : 16}px ${col}`;
+      orb.style.left = `${fx}px`;
+      orb.style.top = `${fy}px`;
+      document.body.appendChild(orb);
+      const dx = tx - fx, dy = ty - fy;
+      const arcY = (i % 2 === 0 ? -64 : -26) - i * 8;
+      orb.animate([
+        { transform: 'translate(-50%,-50%) scale(0.75)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx * 0.5}px), calc(-50% + ${dy * 0.5 + arcY}px)) scale(${1.1 + tier * 0.22})`, opacity: 1, offset: 0.48 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.35)`, opacity: 0 }
+      ], { duration: 340 + i * 42, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => orb.remove();
+    }
+
+    // Shockwaves on draw pile arrival
+    if (tier >= 2) spawnShockwaveRing(tx, ty, tier >= 4 ? '#ffffff' : '#ff4d1a', tier >= 3 ? 3.2 : 2.2, 160);
+    if (tier >= 3) spawnShockwaveRing(tx, ty, '#ffaa00', 3.8, 280);
+    if (tier >= 4) {
+      spawnShockwaveRing(fx, fy, '#ff2a00', 4.4, 40);
+      const vig = document.createElement('div');
+      vig.className = 'fx-inferno-vignette';
+      document.body.appendChild(vig);
+      vig.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 760, easing: 'ease-out', fill: 'forwards' }).onfinish = () => vig.remove();
+    }
+
+    // Screen tremor
+    const gv = document.getElementById('view-game') || document.getElementById('screen-game');
+    if (gv && tier >= 2) {
+      const cls = tier >= 3 ? 'camera-quake-heavy' : 'camera-shake';
+      gv.classList.remove('camera-shake', 'camera-quake-heavy');
+      void gv.offsetWidth;
+      gv.classList.add(cls);
+    }
+
+    // Callout banner
+    const label = tier === 4 ? `+${amount} INFERNO` : tier === 3 ? `+${amount} MERCILESS` : `+${amount}`;
+    const sub = tier === 4 ? 'SOLAR OVERDRIVE' : tier === 3 ? 'NO MERCY STACK' : tier === 2 ? 'HEAVY DRAW' : 'FIRE DECK IGNITED';
+    triggerActionCallout(label, tier >= 3 ? '#ff2a00' : '#d72600', sub, tier >= 3);
+
+    // Sound foley
+    if (typeof SFX !== 'undefined' && SFX.blast) {
+      SFX.blast(tier >= 2);
+    } else if (typeof beep === 'function') {
+      beep(tier >= 3 ? 95 : 140, tier >= 3 ? 0.32 : 0.18, 'sawtooth');
+    }
+  }
+
+  function triggerSkipSlashFX(victimIdx, isAll = false) {
+    const getSeatEl = (idx) => {
+      const isMe = (typeof state !== 'undefined' && state && idx === state.myIdx)
+        || (typeof G !== 'undefined' && G && idx === ((typeof playType !== 'undefined' && playType === 'local') ? G.currentPlayer : 0));
+      if (isMe) return document.getElementById('me-name') || document.getElementById('player-name-label');
+      return document.querySelector(`[data-opp-idx="${idx}"]`) || document.querySelector(`[data-opp-id="${idx}"]`);
+    };
+
+    const slashOne = (seat, delay = 0) => {
+      if (!seat) return;
+      setTimeout(() => {
+        const r = seat.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const slash = document.createElement('div');
+        slash.className = 'skip-slash-fx';
+        slash.style.left = `${cx - 72}px`;
+        slash.style.top = `${cy}px`;
+        slash.style.width = '144px';
+        document.body.appendChild(slash);
+        slash.animate([
+          { transform: 'rotate(-26deg) scaleX(0.08)', opacity: 0 },
+          { transform: 'rotate(-26deg) scaleX(1.3)', opacity: 1, offset: 0.32 },
+          { transform: 'rotate(-26deg) scaleX(1.55)', opacity: 0 }
+        ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => slash.remove();
+
+        const stamp = document.createElement('div');
+        stamp.className = 'skip-stamp-pill';
+        stamp.textContent = '⊘ SKIPPED';
+        stamp.style.left = `${cx}px`;
+        stamp.style.top = `${cy - 18}px`;
+        document.body.appendChild(stamp);
+        stamp.animate([
+          { transform: 'translate(-50%,-50%) scale(0.5)', opacity: 0 },
+          { transform: 'translate(-50%,-65%) scale(1.12)', opacity: 1, offset: 0.25 },
+          { transform: 'translate(-50%,-95%) scale(0.95)', opacity: 0 }
+        ], { duration: 760, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => stamp.remove();
+
+        seat.classList.remove('seat-skipped');
+        void seat.offsetWidth;
+        seat.classList.add('seat-skipped');
+      }, delay);
+    };
+
+    if (isAll) {
+      const opps = document.querySelectorAll('[data-opp-idx], [data-opp-id]');
+      opps.forEach((el, i) => slashOne(el, i * 75));
+      triggerActionCallout('⊘ SKIP EVERYONE', '#d72600', 'PLAY AGAIN', true);
+    } else {
+      slashOne(getSeatEl(victimIdx), 0);
+      triggerActionCallout('⊘ SKIP', '#d72600', 'TURN SKIPPED', false);
+    }
+    if (typeof beep === 'function') beep(320, 0.12, 'triangle');
+  }
+
+  function triggerReverseSweep(dir = -1) {
+    const mat = document.getElementById('center-mat') || document.getElementById('discard-slot');
+    if (mat) {
+      const r = mat.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const size = Math.max(r.width, r.height, 260) + 54;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'reverse-orbit-svg');
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+      svg.setAttribute('viewBox', '0 0 200 200');
+      svg.style.left = `${cx}px`;
+      svg.style.top = `${cy}px`;
+      svg.innerHTML = `
+        <path d="M 32 100 A 68 68 0 0 1 162 72" fill="none" stroke="#d72600" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 168 100 A 68 68 0 0 1 38 128" fill="none" stroke="#ecd407" stroke-width="5" stroke-linecap="round"/>
+      `;
+      document.body.appendChild(svg);
+      const rot = dir >= 0 ? 360 : -360;
+      svg.animate([
+        { transform: 'translate(-50%,-50%) scale(0.75) rotate(0deg)', opacity: 0 },
+        { transform: `translate(-50%,-50%) scale(1.06) rotate(${rot * 0.5}deg)`, opacity: 1, offset: 0.35 },
+        { transform: `translate(-50%,-50%) scale(1.18) rotate(${rot}deg)`, opacity: 0 }
+      ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => svg.remove();
+    }
+    const dirIcon = document.getElementById('dir-icon') || document.getElementById('direction-icon');
+    if (dirIcon) {
+      dirIcon.animate([
+        { transform: 'rotate(0deg) scale(1)' },
+        { transform: `rotate(${dir >= 0 ? 360 : -360}deg) scale(1.35)` },
+        { transform: `rotate(${dir >= 0 ? 360 : -360}deg) scale(1)` }
+      ], { duration: 540, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    triggerActionCallout('⇄ REVERSE', '#ecd407', dir >= 0 ? 'CLOCKWISE' : 'COUNTER-CLOCKWISE', false);
+    if (typeof beep === 'function') { beep(420, 0.08, 'sine'); setTimeout(() => beep(620, 0.1, 'sine'), 75); }
   }
 
   function triggerWildBloomFX(colorKey = 'red') {
@@ -1981,21 +2318,21 @@
     bloom.className = 'wild-color-bloom';
     bloom.style.left = `${r.left + r.width / 2}px`;
     bloom.style.top = `${r.top + r.height / 2}px`;
-    bloom.style.width = '180px';
-    bloom.style.height = '180px';
-    bloom.style.background = `radial-gradient(circle, ${hex}55 0%, ${hex}18 45%, transparent 72%)`;
+    bloom.style.width = '200px';
+    bloom.style.height = '200px';
+    bloom.style.background = `radial-gradient(circle, ${hex}77 0%, ${hex}22 45%, transparent 72%)`;
     document.body.appendChild(bloom);
     bloom.animate([
       { transform: 'translate(-50%,-50%) scale(0.25)', opacity: 0.95 },
-      { transform: 'translate(-50%,-50%) scale(3.2)', opacity: 0 }
-    ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => bloom.remove();
+      { transform: 'translate(-50%,-50%) scale(3.5)', opacity: 0 }
+    ], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => bloom.remove();
   }
 
   function triggerShuffleFX() {
-    const deck = document.getElementById('btn-draw');
+    const deck = document.getElementById('btn-draw') || document.getElementById('draw-pile-btn');
     if (!deck) return;
     const r = deck.getBoundingClientRect();
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       const c = document.createElement('div');
       c.className = 'flying-card';
@@ -2006,10 +2343,59 @@
       if (typeof SFX !== 'undefined' && SFX.deal) SFX.deal(i);
       c.animate([
         { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 },
-        { transform: `translate3d(${side * 42}px, ${-8 - i * 2}px, 0) rotate(${side * 10}deg)`, opacity: 1, offset: 0.42 },
+        { transform: `translate3d(${side * 44}px, ${-8 - i * 2}px, 0) rotate(${side * 11}deg)`, opacity: 1, offset: 0.44 },
         { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 0.95, offset: 0.85 },
         { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 0 }
-      ], { duration: 460, delay: i * 38, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => c.remove();
+      ], { duration: 420, delay: i * 40, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).onfinish = () => c.remove();
+    }
+    triggerActionCallout('SHUFFLE', '#2b2b2f', 'DECK RIFFLED', false);
+  }
+
+  function triggerCardActionFX({ card, side, chosenColor, nextIdx, nextIdx2, direction }) {
+    if (!card) return;
+    const face = (typeof getFace === 'function')
+      ? getFace(card, side || 'light')
+      : (typeof getCardFace === 'function' ? getCardFace(card, side || 'light') : card);
+    const val = String(face.value || '').toUpperCase();
+    const isWild = face.color === 'wild';
+
+    if (isWild && chosenColor && chosenColor !== 'wild') {
+      triggerWildBloomFX(chosenColor);
+    }
+
+    if (val === '+10') {
+      triggerDrawBoltToFire(10, true);
+    } else if (val === '+6') {
+      triggerDrawBoltToFire(6, true);
+    } else if (val === 'REV+4') {
+      triggerReverseSweep(-(direction || 1));
+      setTimeout(() => triggerDrawBoltToFire(4, true), 120);
+    } else if (val === '+4' || val === 'HIT4' || val === '+5') {
+      triggerDrawBoltToFire(val === '+5' ? 5 : 4, true);
+    } else if (val === '+2' || val === 'TARGET+2' || val === 'HIT2' || val === '+1') {
+      triggerDrawBoltToFire(val === '+1' ? 1 : 2, false);
+    } else if (val === 'SKIP_ALL') {
+      requestAnimationFrame(() => triggerSkipSlashFX(-1, true));
+    } else if (val === '2XSKIP') {
+      requestAnimationFrame(() => {
+        triggerSkipSlashFX(nextIdx, false);
+        setTimeout(() => triggerSkipSlashFX(nextIdx2, false), 150);
+      });
+    } else if (val === 'SKIP') {
+      requestAnimationFrame(() => triggerSkipSlashFX(nextIdx, false));
+    } else if (val === 'REV') {
+      triggerReverseSweep(-(direction || 1));
+    } else if (val === 'FLIP') {
+      const nextSide = side === 'dark' ? 'LIGHT' : 'DARK';
+      triggerActionCallout(`⇄ FLIP · ${nextSide}`, nextSide === 'DARK' ? '#7c3aed' : '#d72600', 'DECK FLIPPED', true);
+    } else if (val === 'DISCARD_ALL') {
+      const hex = (typeof COLOR_HEX !== 'undefined' && COLOR_HEX[face.color]) || '#d72600';
+      triggerActionCallout('DISCARD ALL', hex, `${String(face.color).toUpperCase()} CASCADE`, false);
+    } else if (val === 'SWAP') {
+      triggerActionCallout('⇄ HAND SWAP', '#0956bf', 'CARDS EXCHANGED', false);
+    } else if (val === 'WILD') {
+      const hex = (typeof COLOR_HEX !== 'undefined' && COLOR_HEX[chosenColor]) || '#d72600';
+      triggerActionCallout(`WILD · ${String(chosenColor || '').toUpperCase()}`, hex, 'COLOR SHIFT', false);
     }
   }
 
